@@ -183,6 +183,189 @@ header {
     color: var(--uh-red);
 }
 
+/* Menu button - hidden on large screens, shown under 900px */
+.nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-left: auto; /* pushes the button to the right edge */
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+    transition: background-color var(--transition);
+}
+
+.nav-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.nav-toggle .material-symbols-outlined {
+    font-size: 2rem;
+}
+
+/* ---------- Booking page ---------- */
+.booking-page {
+    padding: 4rem max(1.5rem, calc((100% - 1200px) / 2));
+    background-color: var(--light-gray);
+}
+
+.booking-page h1 {
+    color: var(--uh-red);
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+/* Two columns: room list on the left, form on the right */
+.booking-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+.room-list {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.room-card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    background-color: var(--white);
+    border-left: 4px solid var(--uh-red);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.room-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+/* Alternate red / gold accents, like the home page cards */
+.room-card:nth-child(even) {
+    border-left-color: var(--gold);
+}
+
+.room-img {
+    width: 100%;
+    height: 100%;
+    min-height: 150px;
+    object-fit: cover; /* fills the space without stretching the photo */
+}
+
+.room-details {
+    padding: 1.25rem 1.5rem;
+}
+
+.room-details h2 {
+    font-size: 1.25rem;
+    color: var(--dark-gray);
+    margin-bottom: 0.5rem;
+}
+
+.room-details p {
+    margin: 0;
+}
+
+.room-details .room-capacity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.6rem;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    background-color: #FDECEF;
+    color: var(--uh-red);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.room-capacity .material-symbols-outlined {
+    font-size: 1.15rem;
+}
+
+/* Form card - stays in view while scrolling the room list */
+.booking-form-section {
+    position: sticky;
+    top: 7rem; /* just below the sticky header */
+    padding: 2rem;
+    background-color: var(--white);
+    border-top: 4px solid var(--uh-red);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+#booking-form label,
+#booking-form legend {
+    display: block;
+    margin: 1rem 0 0.35rem;
+    padding: 0;
+    font-weight: 600;
+}
+
+#booking-form > label:first-child,
+#booking-form legend {
+    margin-top: 0;
+}
+
+#booking-form input,
+#booking-form select {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #CCCCCC;
+    border-radius: 6px;
+    background-color: var(--white);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--dark-gray);
+    transition: border-color var(--transition);
+}
+
+#booking-form input:focus,
+#booking-form select:focus {
+    border-color: var(--uh-red);
+}
+
+#booking-form select:disabled {
+    background-color: var(--light-gray);
+    color: #888888;
+    cursor: not-allowed;
+}
+
+.date-fields {
+    margin: 1rem 0 0; /* spacing goes here because browsers ignore margin-top on <legend> */
+    padding: 0;
+    border: none;
+}
+
+/* Month/Day and Start/End sit side by side */
+.date-row,
+.time-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Smaller labels for Month and Day under the "Requested Date" heading */
+#booking-form .date-row label {
+    margin-top: 0;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+#booking-form .btn {
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
 
 .welcome {
     display: flex;
@@ -471,20 +654,59 @@ main:has(.faq) {
     }
 
     .siteTitle {
+        flex: 1;       /* takes the space between the logo and menu button */
+        min-width: 0;  /* lets the title wrap instead of pushing the button down */
         border-right: none;
         padding-right: 0;
         font-size: 1.1rem;
     }
 
+    /* Show the menu button; hide the links until it's clicked */
+    .nav-toggle {
+        display: flex;
+    }
+
     .mainNav {
+        display: none;
         width: 100%;
-        padding-left: 1rem;
+        padding: 0.5rem 1rem 0;
+    }
+
+    /* script.js adds the "open" class when the menu button is clicked */
+    .mainNav.open {
+        display: block;
+    }
+
+    .mainNav ul {
+        flex-direction: column;
+    }
+
+    .mainNav a {
+        padding: 0.75rem 1rem;
+    }
+
+    /* Booking: stack the rooms and the form */
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-form-section {
+        position: static;
     }
 }
 
 @media (max-width: 600px) {
     header {
-        position: static; 
+        position: static;
+        gap: 0.75rem;
+    }
+
+    .logo {
+        height: 56px;
+    }
+
+    .siteTitle {
+        font-size: 0.95rem;
     }
 
     .welcome {
@@ -507,8 +729,21 @@ main:has(.faq) {
     }
 
     .faq,
-    .gallery {
+    .gallery,
+    .booking-page {
         padding: 3rem 1rem;
+    }
+
+    .room-card {
+        grid-template-columns: 1fr;
+    }
+
+    .room-img {
+        height: 180px;
+    }
+
+    .booking-form-section {
+        padding: 1.5rem;
     }
 
     .faq-question {

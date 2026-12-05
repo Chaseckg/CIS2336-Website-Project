@@ -1,3 +1,54 @@
+// ===================== NAVIGATION MENU (every page) =====================
+
+let navToggle = document.querySelector(".nav-toggle");
+let mainNav = document.getElementById("main-nav");
+
+// 1. Highlight the link for the page we're on.
+//    location.pathname is like "/faq.html" - we keep just the file name.
+let currentPage = window.location.pathname.split("/").pop();
+if (currentPage === "") {
+    currentPage = "index.html"; // "localhost:8080/" is the home page
+}
+
+let navLinks = document.querySelectorAll(".mainNav a");
+for (let i = 0; i < navLinks.length; i++) {
+    if (navLinks[i].getAttribute("href") === currentPage) {
+        navLinks[i].classList.add("active");
+    } else {
+        navLinks[i].classList.remove("active");
+    }
+}
+
+// 2. Open / close the menu with the menu button (shown on small screens)
+function setMenuOpen(isOpen) {
+    let icon = navToggle.querySelector("span");
+
+    if (isOpen) {
+        mainNav.classList.add("open");
+        icon.textContent = "close"; // shows an X icon
+        navToggle.setAttribute("aria-label", "Close menu");
+    } else {
+        mainNav.classList.remove("open");
+        icon.textContent = "menu"; // shows the three-line icon
+        navToggle.setAttribute("aria-label", "Open menu");
+    }
+    navToggle.setAttribute("aria-expanded", isOpen);
+}
+
+if (navToggle !== null && mainNav !== null) {
+    navToggle.addEventListener("click", function () {
+        let isOpen = mainNav.classList.contains("open");
+        setMenuOpen(!isOpen);
+    });
+
+    // Close the menu when the Escape key is pressed
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            setMenuOpen(false);
+        }
+    });
+}
+
 // FAQ page functionality
 
 const questions = document.querySelectorAll(".faq-question");
@@ -14,12 +65,7 @@ questions.forEach((question) => {
 });
 
 // room booking checks
-
-let existingBookings = [
-    { room: "study-a", month: 1, day: 15 },
-    { room: "meeting", month: 2, day: 3 },
-    { room: "event-hall", month: 3, day: 20 }
-];
+// (Already-booked rooms are stored and checked on the server - see backend/app.js)
 
 let daysInMonth = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
@@ -58,17 +104,6 @@ function fillDayOptions() {
     }
 
     daySelect.disabled = false;
-}
-
-function isRoomBooked(room, month, day) {
-    for (let i = 0; i < existingBookings.length; i++) {
-        let booking = existingBookings[i];
-
-        if (booking.room === room && booking.month === month && booking.day === day) {
-            return true;
-        }
-    }
-    return false;
 }
 
 function showMessage(text, type) {
@@ -129,16 +164,36 @@ function handleBookingSubmit(event) {
         showMessage("Error: End time must be after the start time.", "error");
         return;
     }
-    if (isRoomBooked(room, month, day)) {
-        showMessage("Error: Room is already booked.", "error");
-        return;
-    }
-    existingBookings.push({ room: room, month: month, day: day });
 
-    let roomName = chosenOption.text;
-    let monthName = monthSelect.options[monthSelect.selectedIndex].text;
-    showMessage("Success! " + roomName + " is booked for " + monthName + " " + day + ".", "success");
+    // Send the booking to the server, which checks if the room is free
+    let bookingData = {
+        studentName: name,
+        room: room,
+        attendees: attendees,
+        month: month,
+        day: day,
+        startTime: startTime,
+        endTime: endTime
+    };
 
-    bookingForm.reset();
-    fillDayOptions(); 
+    fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bookingData)
+    })
+        .then(function (response) {
+            return response.json();
+        })
+        .then(function (result) {
+            if (result.success) {
+                showMessage(result.message, "success");
+                bookingForm.reset();
+                fillDayOptions();
+            } else {
+                showMessage(result.message, "error");
+            }
+        })
+        .catch(function () {
+            showMessage("Error: Could not reach the server. Is it running?", "error");
+        });
 }
