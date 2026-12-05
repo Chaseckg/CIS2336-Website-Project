@@ -304,6 +304,74 @@ header {
     margin: 0;
 }
 
+/* ---------- Booking form messages (set by script.js) ---------- */
+.form-message {
+    margin-top: 1rem;
+}
+
+.form-message.error,
+.form-message.success {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+}
+
+.form-message.error {
+    background-color: #FDECEF;
+    border-left: 4px solid var(--uh-red);
+    color: var(--uh-red-dark);
+}
+
+.form-message.success {
+    background-color: #EAF6EC;
+    border-left: 4px solid #2E7D32;
+    color: #1B5E20;
+}
+
+/* ---------- Gallery page ---------- */
+main:has(.gallery) {
+    background-color: var(--light-gray);
+}
+
+.gallery {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    text-align: center;
+}
+
+.gallery h1 {
+    color: var(--uh-red);
+}
+
+.gallery-intro {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* Keeps the video at a 16:9 shape at any screen width */
+.video-wrapper {
+    aspect-ratio: 16 / 9;
+    background-color: var(--dark-gray);
+    border-top: 4px solid var(--uh-red);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.video-wrapper iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-credit {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #666666;
+}
+
 /* ---------- FAQ page ---------- */
 /* Light-gray page background with white cards, per the FAQ wireframe */
 main:has(.faq) {
@@ -438,7 +506,8 @@ main:has(.faq) {
         justify-content: center;
     }
 
-    .faq {
+    .faq,
+    .gallery {
         padding: 3rem 1rem;
     }
 
