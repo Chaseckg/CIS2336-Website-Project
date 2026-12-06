@@ -642,6 +642,96 @@ main:has(.faq) {
     font-weight: 500;
 }
 
+/* ---------- References page ---------- */
+/* Same light-gray background and white cards as the FAQ page */
+main:has(.references) {
+    background-color: var(--light-gray);
+}
+
+.references {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+}
+
+.references h1 {
+    color: var(--uh-red);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.references-intro {
+    max-width: 60ch;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.reference-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--gold);
+}
+
+.reference-heading .material-symbols-outlined {
+    font-size: 2rem;
+}
+
+.prompt-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.prompt-card {
+    margin-bottom: 1rem;
+    padding: 1.25rem 1.5rem;
+    background-color: var(--white);
+    border-left: 4px solid var(--uh-red);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.prompt-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+/* Alternate red / gold accents, like the home and booking cards */
+.prompt-card:nth-child(even) {
+    border-left-color: var(--gold);
+}
+
+.prompt-label {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--uh-red);
+}
+
+.prompt-topic {
+    color: #666666;
+}
+
+.prompt-text {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    background-color: var(--light-gray);
+    border-radius: var(--radius);
+    font-style: italic;
+}
+
+.prompt-text p {
+    margin: 0;
+}
+
 
 @media (max-width: 900px) {
     header {
@@ -730,8 +820,13 @@ main:has(.faq) {
 
     .faq,
     .gallery,
+    .references,
     .booking-page {
         padding: 3rem 1rem;
+    }
+
+    .prompt-card {
+        padding: 1rem 1.15rem;
     }
 
     .room-card {

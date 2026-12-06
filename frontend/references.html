@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>References | UH SugarLand Student Center</title>
-          <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+    <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
+<body>
 
-           <header>
+    <header>
         <img src="media/UHLogo.jpg" alt="University of Houston logo" class="logo">
         <h2 class="siteTitle">UH Sugar Land Student Center</h2>
         <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
@@ -22,37 +23,91 @@
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="booking.html">Room Booking</a></li>
-                <li><a href="gallery.html" >Gallery</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
                 <li><a href="faq.html">FAQ</a></li>
                 <li><a href="references.html" class="active">References</a></li>
             </ul>
         </nav>
     </header>
-    
 
+    <main>
+        <section class="references">
+            <h1>References</h1>
+            <p class="references-intro">
+                I used Claude (Anthropic) as a collaborator on this site. I created the layout,
+                color scheme, and overall design, and wrote most of the HTML and JavaScript.
+                Claude's main job was the CSS styling. Below are the prompts I used.
+            </p>
 
+            <h2 class="reference-heading">
+                <span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>
+                AI Prompts
+            </h2>
 
+            <ol class="prompt-list">
+                <li class="prompt-card">
+                    <p class="prompt-label">Prompt 1 &middot; <span class="prompt-topic">Project setup</span></p>
+                    <blockquote class="prompt-text">
+                        <p>You're a collaborator with me on a website I am creating for the UH Sugar Land University of Houston Student Center,
+                        I am creating the layout, color scheme, and overall design, as well as majority of the HTML, and JavaScript, I may ask for some help but your main job is the CSS styling. I attached the google doc that has my full website plan on it including color schemes, and the logos I want used please style the website accordingly.</p>
+                    </blockquote>
+                </li>
 
+                <li class="prompt-card">
+                    <p class="prompt-label">Prompt 2 &middot; <span class="prompt-topic">CSS styling</span></p>
+                    <blockquote class="prompt-text">
+                        <p>Style the nav bar, footer, and index page.</p>
+                    </blockquote>
+                </li>
 
+                <li class="prompt-card">
+                    <p class="prompt-label">Prompt 3 &middot; <span class="prompt-topic">CSS styling</span></p>
+                    <blockquote class="prompt-text">
+                        <p>style the FAQ page</p>
+                    </blockquote>
+                </li>
 
+                <li class="prompt-card">
+                    <p class="prompt-label">Prompt 4 &middot; <span class="prompt-topic">CSS styling</span></p>
+                    <blockquote class="prompt-text">
+                        <p>style the booking page</p>
+                    </blockquote>
+                </li>
 
+                <li class="prompt-card">
+                    <p class="prompt-label">Prompt 5 &middot; <span class="prompt-topic">CSS styling</span></p>
+                    <blockquote class="prompt-text">
+                        <p>style the gallery page</p>
+                    </blockquote>
+                </li>
 
+                <li class="prompt-card">
+                    <p class="prompt-label">Prompt 6 &middot; <span class="prompt-topic">CSS styling</span></p>
+                    <blockquote class="prompt-text">
+                        <p>style the reference page</p>
+                    </blockquote>
+                </li>
 
+                <li class="prompt-card">
+                    <p class="prompt-label">Prompt 7 &middot; <span class="prompt-topic">Booking HTML &amp; JavaScript</span></p>
+                    <blockquote class="prompt-text">
+                        <p>I need help with the booking pages HTML, what's a good intuitive design I could go with, I also need help with the java script functionality of it, the booking page needs checks to ensure that a room isn't already booked at the users selected date and time and if it is a error message needs to pop up prompting the user that the room is already booked for that time. Could you point me in the direction I need to go.</p>
+                    </blockquote>
+                </li>
 
+                <li class="prompt-card">
+                    <p class="prompt-label">Prompt 8 &middot; <span class="prompt-topic">Backend (Node.js &amp; Express)</span></p>
+                    <blockquote class="prompt-text">
+                        <p>I need help setting up the backend of my site, could you help me go about setting it up I just need a very basic back end using node.js and express, also could you update the readme.md with how to run the server so my professor is able to test my site.</p>
+                    </blockquote>
+                </li>
+            </ol>
+        </section>
+    </main>
 
+    <footer class="site-footer">
+        <p>&copy; 2026 UH Sugar Land Student Center</p>
+    </footer>
 
-
-
-
-
-
-
-
-
-      <footer class="site-footer">
-    <p>&copy; 2026 UH Sugar Land Student Center</p>
-  </footer>
-<body>
-    
 </body>
 </html>
